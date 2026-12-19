@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Smoke test CLI against unsafe examples
+        run: |
+          python -m trivy_agent_gate gate \
+            --dockerfile examples/Dockerfile.unsafe \
+            --trivy-report examples/trivy_report.json \
+            --mcp-config examples/mcp_config.json \
+            --format json > /dev/null && exit 1 || true

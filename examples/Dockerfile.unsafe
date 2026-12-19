@@ -1,0 +1,14 @@
+# Intentionally unsafe Dockerfile for demonstrating trivy-agent-gate findings
+FROM python:latest
+
+ENV OPENAI_API_KEY="demo-hardcoded-key-not-real"
+ENV APP_ENV=production
+
+RUN curl -fsSL https://example.com/install-agent.sh | sh
+
+WORKDIR /app
+COPY . /app
+
+USER root
+
+CMD ["python", "agent.py"]

