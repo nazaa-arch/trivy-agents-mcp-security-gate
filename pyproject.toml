@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "trivy-agents-mcp-security-gate"
-version = "0.1.0"
+version = "1.0.0"
 description = "Zero-dependency CLI security gate for scanning Dockerfiles, docker-compose files, MCP server manifests, and Trivy JSON reports before agent execution."
 readme = "README.md"
 license = { file = "LICENSE" }

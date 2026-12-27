@@ -2,6 +2,11 @@
 
 All notable changes to `trivy-agents-mcp-security-gate` will be documented in this file.
 
+## [1.0.0] - 2026-12-27 (`update`)
+
+### Stable Release
+- Promoted to stable `v1.0.0` release.
+
 ## [0.1.0] - 2026-12-19
 
 ### Added
